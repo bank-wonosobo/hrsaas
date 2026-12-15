@@ -15,7 +15,7 @@ func (c *EmployeeController) RegisterRoutes(
 	// Employee management requires the EMPLOYEES permission.
 	route.Get("/", protected("EMPLOYEES", c.ListEmployee)...)
 	route.Post("/", protected("EMPLOYEES", c.CreateEmployee)...)
-	route.Post("/_import", protected("EMPLOYEES", c.ImportExcel)...)
+	route.Post("/import-excel", protected("EMPLOYEES", c.ImportExcel)...)
 	route.Get("/_export", protected("EMPLOYEES", c.ExportExcel)...)
 	route.Get("/:id", protected("EMPLOYEES", c.DetailEmployee)...)
 	route.Put("/:id", protected("EMPLOYEES", c.UpdateEmployee)...)
